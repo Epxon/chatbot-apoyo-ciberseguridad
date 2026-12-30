@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot de apoyo en ciberseguridad</title>
+    <link rel="stylesheet" href="/archivos/estilos.css">
+    <script src="/archivos/chat.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <h1>Chatbot de ciberseguridad</h1>
+            <p>Orientación para adultos mayores</p>
+        </header>
+        <aside class="advertencia" id="avisoSeguridad">
+            <button type="button" class="cerrar-aviso" id="cerrarAviso" aria-label="Cerrar aviso de seguridad">×</button>
+            <strong>Aviso de seguridad</strong>
+            <p>No compartas contraseñas, códigos de verificación ni datos bancarios confidenciales.</p>
+        </aside>
+        <section class="panel-chat" aria-labelledby="tituloChat">
+            <h2 id="tituloChat">Conversación</h2>
+            <div id="conversacion" class="conversacion" role="log" aria-label="Mensajes de la conversación"
+                 aria-live="polite" aria-relevant="additions text" tabindex="0">
+                <article class="fila-mensaje mensaje-chatbot">
+                    <img class="avatar" src="/archivos/robot.svg" alt="">
+                    <div class="burbuja">
+                        <strong>Chatbot</strong>
+                        <p>Bienvenido. Puedes escribir una duda sobre un correo electrónico o mensaje de texto sospechoso.</p>
+                    </div>
+                </article>
+            </div>
+            <form id="formularioConsulta" novalidate>
+                <label for="consulta">Escribe tu consulta</label>
+                <textarea id="consulta" name="consulta" rows="3" maxlength="3000"
+                    placeholder="Describe aquí el mensaje que recibiste..."
+                    aria-describedby="ayudaConsulta mensajeError"></textarea>
+                <p id="ayudaConsulta" class="ayuda">Ejemplo: Me llegó un mensaje del banco que me pide abrir un enlace.</p>
+                <p id="mensajeError" class="error" role="alert" hidden></p>
+                <div class="acciones">
+                    <button type="submit" class="boton-enviar">Enviar consulta</button>
+                    <button type="button" id="botonLimpiar">Limpiar texto</button>
+                    <button type="button" id="botonTerminar">Terminar conversación</button>
+                </div>
+                <p id="estadoEnvio" role="status"></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
